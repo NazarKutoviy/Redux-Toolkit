@@ -1,4 +1,4 @@
-// src/store/store.js
+
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import contactsReducer from "../components/contacts/contactsSlice";
 import filterReducer from "../components/filter/filterSlice";
@@ -14,7 +14,6 @@ import {
   REGISTER,
 } from "redux-persist";
 
-// Кастомний адаптер для localStorage
 const storage = {
   getItem: (key) => Promise.resolve(window.localStorage.getItem(key)),
   setItem: (key, value) => {
@@ -34,7 +33,7 @@ const rootReducer = combineReducers({
 
 const persistConfig = {
   key: "root",
-  storage, // використовуємо наш кастомний адаптер
+  storage, 
   whitelist: ["contacts"],
 };
 
